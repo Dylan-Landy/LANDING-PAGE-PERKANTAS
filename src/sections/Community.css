@@ -1,0 +1,114 @@
+.community {
+  background-color: var(--color-bg-light);
+  color: var(--color-text-on-light);
+  padding-block: var(--section-py);
+  overflow: hidden;
+}
+
+.community__top {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 3.5rem);
+  margin-bottom: clamp(2.75rem, 6vw, 5rem);
+}
+
+.community__heading-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.community__heading {
+  font-family: var(--font-heading);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  max-width: 14ch;
+}
+
+.community__heading-italic {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--color-forest);
+  font-size: 1.08em;
+}
+
+.community__copy-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1.75rem;
+}
+
+.community__desc {
+  font-size: var(--text-lg);
+  color: var(--color-text-on-light-muted);
+  line-height: 1.65;
+  max-width: 44ch;
+}
+
+.community__gallery {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.community__figure {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.community__frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--color-surface-light);
+}
+
+.community__frame--wide {
+  aspect-ratio: 16 / 10;
+}
+
+.community__frame--tall {
+  aspect-ratio: 4 / 5;
+}
+
+.community__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.85s var(--ease-editorial);
+}
+
+.community__figure:hover .community__img {
+  transform: scale(1.04);
+}
+
+.community__caption {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-size: 1.12rem;
+  color: var(--color-text-on-light-muted);
+}
+
+@media (min-width: 768px) {
+  .community__gallery {
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .community__figure--offset {
+    margin-top: clamp(2.5rem, 6vw, 5.5rem);
+  }
+}
+
+@media (min-width: 960px) {
+  .community__top {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+  }
+}
