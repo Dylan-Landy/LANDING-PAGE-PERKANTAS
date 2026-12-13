@@ -5,17 +5,36 @@
   overflow: hidden;
 }
 
+.community__top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.community__index-tag {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
 .community__top {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.75rem, 4vw, 3.5rem);
-  margin-bottom: clamp(2.75rem, 6vw, 5rem);
+  gap: clamp(1.5rem, 3.5vw, 3.5rem);
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .community__heading-col {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
 }
 
 .community__heading {
@@ -24,7 +43,7 @@
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.04;
-  max-width: 14ch;
+  max-width: 15ch;
 }
 
 .community__heading-italic {
@@ -40,21 +59,32 @@
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  gap: 1.75rem;
+  gap: 1.5rem;
 }
 
 .community__desc {
   font-size: var(--text-lg);
   color: var(--color-text-on-light-muted);
   line-height: 1.65;
-  max-width: 44ch;
+  max-width: 46ch;
 }
 
 .community__gallery {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(1.75rem, 3.5vw, 3rem);
   align-items: start;
+}
+
+.community__left-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.community__right-col {
+  display: flex;
+  flex-direction: column;
 }
 
 .community__figure {
@@ -74,7 +104,7 @@
 }
 
 .community__frame--tall {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 3 / 4;
 }
 
 .community__img {
@@ -88,21 +118,108 @@
   transform: scale(1.04);
 }
 
+.community__figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-light);
+}
+
+.community__caption-meta {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
 .community__caption {
   font-family: var(--font-editorial);
   font-style: italic;
-  font-size: 1.12rem;
+  font-size: 1.18rem;
+  line-height: 1.35;
   color: var(--color-text-on-light-muted);
+}
+
+.community__highlight {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: clamp(1.4rem, 2.5vw, 2rem);
+  border-radius: var(--radius-md);
+  background-color: var(--color-forest);
+  color: var(--color-bg-light);
+}
+
+.community__highlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.community__highlight-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-lime);
+}
+
+.community__highlight-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-lime);
+}
+
+.community__highlight-text {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: rgba(244, 245, 239, 0.9);
+  max-width: 50ch;
+}
+
+.community__highlight-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  align-self: flex-start;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-lime);
+  padding-bottom: 2px;
+  border-bottom: 1px solid rgba(185, 227, 107, 0.4);
+  transition:
+    gap 0.25s var(--ease-editorial),
+    border-color 0.25s ease;
+}
+
+.community__highlight-link:hover {
+  gap: 0.7rem;
+  border-color: var(--color-lime);
 }
 
 @media (min-width: 768px) {
   .community__gallery {
-    grid-template-columns: 1.35fr 0.85fr;
-    gap: clamp(2rem, 4vw, 3.5rem);
+    grid-template-columns: 1.28fr 0.78fr;
+    gap: clamp(2rem, 4vw, 3.25rem);
   }
 
-  .community__figure--offset {
-    margin-top: clamp(2.5rem, 6vw, 5.5rem);
+  .community__highlight {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .community__highlight-link {
+    flex-shrink: 0;
   }
 }
 

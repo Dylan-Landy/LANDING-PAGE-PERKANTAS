@@ -34,20 +34,23 @@ export function Programs() {
   return (
     <section id="gerakan" className="programs">
       <div className="container">
-        <div className="programs__header">
-          <div className="programs__title-wrap">
-            <Reveal>
-              <SectionLabel tone="dark">{programsContent.label}</SectionLabel>
-            </Reveal>
-
-            <h2 className="programs__heading">
-              <TextLineReveal>{programsContent.headingStart}</TextLineReveal>{' '}
-              <TextLineReveal delay={0.1} className="programs__heading-italic">
-                {programsContent.headingItalic}
-              </TextLineReveal>{' '}
-              <TextLineReveal delay={0.18}>{programsContent.headingEnd}</TextLineReveal>
-            </h2>
+        <Reveal>
+          <div className="programs__top-bar">
+            <SectionLabel tone="dark">{programsContent.label}</SectionLabel>
+            <span className="programs__index-tag">
+              {programsContent.index} — {programsContent.tag}
+            </span>
           </div>
+        </Reveal>
+
+        <div className="programs__header">
+          <h2 className="programs__heading">
+            <TextLineReveal>{programsContent.headingStart}</TextLineReveal>{' '}
+            <TextLineReveal delay={0.1} className="programs__heading-italic">
+              {programsContent.headingItalic}
+            </TextLineReveal>{' '}
+            <TextLineReveal delay={0.18}>{programsContent.headingEnd}</TextLineReveal>
+          </h2>
 
           <Reveal delay={0.15}>
             <p className="programs__intro">{programsContent.intro}</p>
@@ -56,7 +59,7 @@ export function Programs() {
 
         <div className="programs__grid">
           {programsContent.items.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 0.1}>
+            <Reveal key={item.id} delay={idx * 0.1} className="programs__card-slot">
               <button
                 type="button"
                 className="program-card"
@@ -75,17 +78,18 @@ export function Programs() {
                 </div>
 
                 <div className="program-card__body">
-                  <div className="program-card__head">
-                    <div>
-                      <span className="program-card__subtitle">{item.subtitle}</span>
-                      <h3 className="program-card__title">{item.title}</h3>
-                    </div>
-                    <span className="program-card__arrow" aria-hidden="true">
-                      <ArrowUpRight size={18} strokeWidth={2} />
-                    </span>
+                  <div className="program-card__content-top">
+                    <span className="program-card__subtitle">{item.subtitle}</span>
+                    <h3 className="program-card__title">{item.title}</h3>
+                    <p className="program-card__desc">{item.description}</p>
                   </div>
 
-                  <p className="program-card__desc">{item.description}</p>
+                  <div className="program-card__footer">
+                    <span className="program-card__more">{programsContent.ctaCardLabel}</span>
+                    <span className="program-card__arrow" aria-hidden="true">
+                      <ArrowUpRight size={17} strokeWidth={2} />
+                    </span>
+                  </div>
                 </div>
               </button>
             </Reveal>

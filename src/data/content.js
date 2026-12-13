@@ -48,19 +48,23 @@ export const marqueeContent = {
 };
 
 export const aboutContent = {
+  index: '01',
   label: 'Tentang Kami',
+  tag: 'GERAKAN MAHASISWA & ALUMNI',
   headingStart: 'Iman bukan hanya tentang',
   headingItalic: 'percaya.',
-  paragraphs: [
+  lead:
     'Perkantas Salatiga merupakan bagian dari gerakan pelayanan siswa, mahasiswa, dan alumni Kristen yang rindu melihat Injil membarui kehidupan pribadi, kampus, dan kota.',
+  body:
     'Di tengah ritme studi, persahabatan, dan pencarian arah hidup, kami membangun ruang yang jujur untuk belajar Firman, saling menguatkan dalam doa, dan melangkah bersama sebagai murid Kristus.',
-  ],
   pillars: [
     {
+      number: '01',
       title: 'Berakar pada Firman',
       caption: 'Mengenal Kristus secara utuh melalui penggalian Alkitab yang relevan.',
     },
     {
+      number: '02',
       title: 'Bertumbuh dalam Komunitas',
       caption: 'Berjalan bersama dalam kelompok kecil yang saling menopang.',
     },
@@ -68,16 +72,20 @@ export const aboutContent = {
   image: aboutFellowshipImg,
   imageAlt:
     '[PLACEHOLDER FOTO] Mahasiswa dan alumni berdiskusi hangat di sekitar meja bersama catatan dan Alkitab.',
+  imageTag: 'Perjumpaan',
   imageCaption: 'Ruang perjumpaan, percakapan jujur, dan pertumbuhan iman.',
 };
 
 export const programsContent = {
+  index: '02',
   label: 'Pilar Gerakan',
+  tag: 'RITME PELAYANAN',
   headingStart: 'Bertumbuh dari dalam,',
   headingItalic: 'berdampak',
   headingEnd: 'keluar.',
   intro:
     'Tiga ritme kehidupan komunitas yang membentuk cara kami mengenal Tuhan, berjalan bersama sesama, dan mengasihi kota ini.',
+  ctaCardLabel: 'Pelajari selengkapnya',
   items: [
     {
       id: 'pemuridan',
@@ -133,20 +141,29 @@ export const scriptureContent = {
 };
 
 export const communityContent = {
+  index: '03',
   label: 'Cerita & Kebersamaan',
+  tag: 'KEHIDUPAN KOMUNITAS',
   headingStart: 'Kamu tidak harus berjalan',
   headingItalic: 'sendirian.',
   description:
     'Setiap perjalanan iman membutuhkan ruang untuk didengar, diteguhkan, dan diutus. Di Perkantas Salatiga, mahasiswa dan alumni saling menopang bukan hanya selama masa kuliah, tetapi dalam panggilan hidup seutuhnya.',
+  highlightTitle: 'Ruang Terbuka',
+  highlightText:
+    'Terbuka bagi mahasiswa maupun alumni Kristen di Salatiga yang rindu bertumbuh dalam iman dan persaudaraan.',
   ctaLabel: 'Terhubung dengan Kami',
   ctaHref: '#kontak',
   images: [
     {
+      number: '01',
+      tag: 'Kebersamaan',
       src: communityOneImg,
       alt: '[PLACEHOLDER FOTO] Makan bersama dan tawa hangat komunitas mahasiswa saat retret.',
       caption: 'Meja makan yang terbuka, persahabatan yang bertumbuh.',
     },
     {
+      number: '02',
+      tag: 'Perjalanan Bersama',
       src: communityTwoImg,
       alt: '[PLACEHOLDER FOTO] Mahasiswa berjalan bersama di jalan setapak kampus yang sejuk.',
       caption: 'Langkah bersama di kampus dan kota Salatiga.',

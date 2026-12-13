@@ -20,7 +20,7 @@ export function About() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         photoRef.current,
-        { scale: 1.14 },
+        { scale: 1.12 },
         {
           scale: 1,
           ease: 'none',
@@ -39,51 +39,65 @@ export function About() {
 
   return (
     <section id="tentang" ref={sectionRef} className="about">
-      <div className="container about__grid">
-        <div className="about__story">
-          <Reveal>
+      <div className="container">
+        <Reveal>
+          <div className="about__top-bar">
             <SectionLabel tone="light">{aboutContent.label}</SectionLabel>
-          </Reveal>
+            <span className="about__index-tag">
+              {aboutContent.index} — {aboutContent.tag}
+            </span>
+          </div>
+        </Reveal>
 
-          <h2 className="about__heading">
-            <TextLineReveal>{aboutContent.headingStart}</TextLineReveal>{' '}
-            <TextLineReveal delay={0.12} className="about__heading-italic">
-              {aboutContent.headingItalic}
-            </TextLineReveal>
-          </h2>
+        <div className="about__grid">
+          <div className="about__story">
+            <h2 className="about__heading">
+              <TextLineReveal>{aboutContent.headingStart}</TextLineReveal>{' '}
+              <TextLineReveal delay={0.12} className="about__heading-italic">
+                {aboutContent.headingItalic}
+              </TextLineReveal>
+            </h2>
 
-          <div className="about__narrative">
-            {aboutContent.paragraphs.map((text, idx) => (
-              <Reveal key={idx} delay={0.12 + idx * 0.08}>
-                <p>{text}</p>
+            <div className="about__narrative">
+              <Reveal delay={0.12}>
+                <p className="about__lead">{aboutContent.lead}</p>
               </Reveal>
-            ))}
+              <Reveal delay={0.2}>
+                <p className="about__body">{aboutContent.body}</p>
+              </Reveal>
+            </div>
+
+            <Reveal delay={0.26}>
+              <div className="about__pillars">
+                {aboutContent.pillars.map((pillar) => (
+                  <article key={pillar.title} className="about__pillar">
+                    <span className="about__pillar-num">{pillar.number}</span>
+                    <h3 className="about__pillar-title">{pillar.title}</h3>
+                    <p className="about__pillar-caption">{pillar.caption}</p>
+                  </article>
+                ))}
+              </div>
+            </Reveal>
           </div>
 
-          <Reveal delay={0.25}>
-            <div className="about__pillars">
-              {aboutContent.pillars.map((pillar) => (
-                <div key={pillar.title} className="about__pillar">
-                  <h3 className="about__pillar-title">{pillar.title}</h3>
-                  <p className="about__pillar-caption">{pillar.caption}</p>
-                </div>
-              ))}
-            </div>
+          <Reveal delay={0.16} className="about__media-col">
+            <figure className="about__figure">
+              <div className="about__photo-frame">
+                <img
+                  ref={photoRef}
+                  src={aboutContent.image}
+                  alt={aboutContent.imageAlt}
+                  className="about__photo"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption className="about__figcaption">
+                <span className="about__figcaption-tag">{aboutContent.imageTag}</span>
+                <p className="about__photo-caption">{aboutContent.imageCaption}</p>
+              </figcaption>
+            </figure>
           </Reveal>
         </div>
-
-        <Reveal delay={0.15} className="about__media-col">
-          <div className="about__photo-frame">
-            <img
-              ref={photoRef}
-              src={aboutContent.image}
-              alt={aboutContent.imageAlt}
-              className="about__photo"
-              loading="lazy"
-            />
-          </div>
-          <p className="about__photo-caption">{aboutContent.imageCaption}</p>
-        </Reveal>
       </div>
     </section>
   );
